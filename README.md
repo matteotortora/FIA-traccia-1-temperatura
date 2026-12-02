@@ -65,3 +65,28 @@ Risultato globale a terminale: **Stazione con maggiore escursione termica: S02**
 ## Estensione facoltativa
 
 Calcolare anche la deviazione standard della popolazione delle temperature per ciascuna stazione.
+
+
+
+## Interfaccia concordata
+
+### Dati in ingresso ad analysis.py
+`main.py` legge il CSV, filtra le righe per data e passa ad `analysis.py`
+una lista di dizionari, uno per misurazione, con la temperatura già convertita in float:
+
+    records = [{"station": "S01", "temperature": 20.0}, ...]
+
+`main.py` controlla prima che la lista non sia vuota (se è vuota non chiama analysis.py).
+
+### Funzioni di analysis.py
+
+- `compute_station_stats(records)` → dizionario `stazione -> statistiche`:
+
+      {"S01": {"mean_temperature": 20.0, "temperature_range": 4.0, "above_mean": 2}, ...}
+
+  I valori NON sono arrotondati: l'arrotondamento a 2 decimali lo fa `main.py` in stampa e nel CSV.
+
+- `station_with_max_range(stats)` → stringa con l'identificativo della stazione con
+  escursione termica maggiore (in caso di parità, quella alfabeticamente precedente).
+
+`analysis.py` non usa input(), print() e non legge né scrive file.
