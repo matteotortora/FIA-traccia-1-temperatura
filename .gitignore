@@ -6,3 +6,4 @@ venv/
 .idea/
 .vscode/
 results.csv
+risultati_temperature.csv

@@ -65,3 +65,10 @@ Risultato globale a terminale: **Stazione con maggiore escursione termica: S02**
 ## Estensione facoltativa
 
 Calcolare anche la deviazione standard della popolazione delle temperature per ciascuna stazione.
+
+## Organizzazione del lavoro e l'interfaccia concordata 
+
+- Alessandro Cangianiello sviluppa main.py sul branch 'interface'
+- Lorenzo Giuseri sviluppa 'analysis.py' sul branch 'computation'
+
+Lo studente Alessandro filtrerà le righe per la data e richiamerà la funzione 'analizza_temperature(temperature_per_stazione)' definita dallo studente Lorenzo. 'temperature_per_stazione' è un dizionario che associa ad ogni stazione alla lista di tutte le sue temperature. La funzione restituirà, nell'ordine, un dizionario con le statistiche di ogni stazione e la stazione con la maggiore escursione termica.
